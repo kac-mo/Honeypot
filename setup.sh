@@ -15,6 +15,9 @@ pip install flask pandas plotly
 
 # Copy PHP script to Apache web directory
 sudo cp index.php /var/www/html/index.php
+sudo cp real_dashboard.php /var/www/html/real_dashboard.php
+sudo cp fake_dashboard.php /var/www/html/fake_dashboard.php
+sudo cp style.css /var/www/html/style.css
 
 # Ensure the log file exists and is writable
 touch /var/www/html/login_attempts.txt
