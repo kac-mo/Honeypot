@@ -101,20 +101,3 @@ Po uruchomieniu projektu odwiedź `http://localhost/dashboard.php`, aby zobaczy�
 Skrypt `session_cleanup.php` jest automatycznie uruchamiany przez cron i odpowiada za zamykanie nieaktywnych sesji w bazie danych.
 
 ---
-
-## Uruchamianie ręczne
-### 1. Uruchamianie Apache
-```bash
-sudo systemctl restart apache2
-```
-
-### 2. Aktywacja wirtualnego środowiska i uruchomienie Flask
-```bash
-source venv/bin/activate
-flask run --host=0.0.0.0 --port=5002
-```
-
----
-
-## Autorzy
-Ten projekt został opracowany w celach edukacyjnych i badawczych. Prosimy o nieużywanie go do działań niezgodnych z prawem.
