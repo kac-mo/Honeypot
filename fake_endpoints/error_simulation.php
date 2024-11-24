@@ -24,8 +24,8 @@ $session_id = $_SESSION['session_id'] ?? null; // Use the session ID initialized
 <body>
 
 <div class="container">
-    <h2>Error Simulation</h2>
-    <p>Attempting to access restricted files...</p>
+    <h2>User Data</h2>
+    <p>Attempting to access user data...</p>
 
     <div id="error-message" class="error-log" style="display: none;">
         <p><strong>Error:</strong> <span id="error-code"></span></p>

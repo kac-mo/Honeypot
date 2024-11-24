@@ -68,15 +68,15 @@ function generateNewSession($conn) {
 <body>
 
 <div class="container">
-    <h2>Welcome to Your Dashboard</h2>
-    <p>This is a demo environment for testing purposes. Click around and explore the features.</p>
+    <h2>Welcome to Admin Dashboard</h2>
+    <p>Welcome to the system admin dashboard. You can access system data and configuration using endpoints listed below.</p>
 
     <h3>Navigation</h3>
     <ul>
         <li><a href="fake_endpoints/admin_config.php">Admin Configuration</a></li>
         <li><a href="fake_endpoints/backup.php">Database Backup</a></li>
         <li><a href="fake_endpoints/shell.php">Interactive Shell</a></li>
-        <li><a href="fake_endpoints/error_simulation.php">Error Simulation</a></li>
+        <li><a href="fake_endpoints/error_simulation.php">User Data</a></li>
     </ul>
 </div>
 
