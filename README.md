@@ -1,103 +1,120 @@
-# Honeypot Attack Dashboard
+# Honeypot + Dashboard
 
-This project is a honeypot system that captures login attempts using PHP, simulates brute-force attacks with Hydra, and visualizes the attack data in a Flask-based web dashboard using Plotly.
+## Opis projektu
+Esencją niniejszego projektu jest honeypot symulujący podatne środowisko, zaprojektowane w celu przyciągnięcia potencjalnych atakujących. System ten gromadzi logi o próbach ataku, a także umożliwia przeprowadzenie analizę i wizualizuje dane za pomocą dedykowanego pulpitu (dashboarda).
 
-## Features:
-- **Attacks Per Second** visualization.
-- **Top Attacker IPs** visualization.
-- **Top Usernames** visualization.
-- Responsive web dashboard using Flask and Plotly.
+---
 
-## Prerequisites
-- **Python 3.7+**
-- **Apache2** with PHP
-- **Hydra** (for simulating brute-force attacks)
+## Funkcjonalności
+- **Strona logowania**:
+  - Obsługa prób logowania i rejestrowanie szczegółowych informacji w bazie danych.
+  - Analiza podejrzanych działań na podstawie m. in.:
+    - Zbyt wielu prób logowania w krótkim czasie.
+    - Szybkiego wypełnienia formularza.
+    - Adresu IP z nietypowej lokalizacji.
+  - Przekierowanie użytkowników do odpowiedniego pulpitu:
+    - **Real Dashboard** – dla prawidłowych danych logowania.
+    - **Fake Dashboard** – dla podejrzanych użytkowników.
 
-## Installation
+- **Fałszywe punkty końcowe**:
+  - `admin_config.php` – Symulacja konfiguracji administratora z możliwością eksploracji ustawień.
+  - `backup.php` – Fałszywe kopie zapasowe z interaktywnym paskiem postępu i symulacją błędów.
+  - `shell.php` – Interaktywny fałszywy terminal, pozwalający na eksplorację fałszywego systemu plików i symulację odpowiedzi.
+  - `error_simulation.php` – Symulacja błędów serwera, takich jak 500 (Internal Server Error) czy 503 (Service Unavailable).
 
-### 1. Clone the repository:
+- **Analiza ataków**:
+  - Gromadzenie szczegółowych danych o próbach logowania, takich jak:
+    - Adres IP.
+    - Agent użytkownika.
+    - Dane geolokalizacyjne.
+    - Parametry żądania (nagłówki, dane POST).
+  - Identyfikacja podejrzanych działań na podstawie reguł w pliku konfiguracyjnym.
+  - Rejestrowanie działań użytkownika na fałszywych punktach końcowych.
+
+- **Pulpit analityczny**:
+  - Wizualizacja danych o próbach logowania i aktywności w czasie rzeczywistym.
+  - Historia prób ataków i działania na poszczególnych punktach końcowych.
+  - Wykresy i statystyki dotyczące liczby prób, lokalizacji, częstości działań itp.
+
+---
+
+## Wymagania
+- System operacyjny: Linux (np. Ubuntu, Debian).
+- Zainstalowane pakiety:
+  - `apache2`
+  - `php`
+  - `mariadb-server`
+  - `python3-venv`
+  - `hydra`
+- Python 3.x wraz z modułami wymienionymi w pliku `requirements.txt`.
+
+---
+
+## Instalacja
+
+### 1. Klonowanie repozytorium
+Skopiuj repozytorium do swojego systemu:
 ```bash
 git clone https://github.com/MichalMarkowskii/Honeypot.git
 cd honeypot
 ```
 
-### 2. Run the setup script:
-
-- For **Linux/macOS**:
+### 2. Uruchomienie skryptu instalacyjnego
+Uruchom główny skrypt `setup.sh`, który automatycznie zainstaluje wymagane zależności, skonfiguruje bazę danych oraz uruchomi potrzebne usługi:
 ```bash
-chmod +x setup.sh
-./setup.sh
+bash scripts/setup.sh
 ```
 
-- For **Windows**:
+### 3. Konfiguracja bazy danych
+Skrypt `setup.sh` automatycznie uruchamia `init_honeypot_db.sh`, który konfiguruje bazę danych i tworzy niezbędne tabele. Jeśli jednak chcesz uruchomić konfigurację bazy danych oddzielnie, wykonaj:
 ```bash
-setup.bat
+bash scripts/init_honeypot_db.sh
 ```
 
-### 3. Start the PHP Server
-Ensure that Apache is running with PHP support.
+---
 
+## Symulacja ataków
+Projekt dodatkowo zawiera dedykowany skrypt do symulacji ataków brute-force z użyciem narzędzia Hydra:
 ```bash
-sudo service apache2 start
+bash scripts/hydra_attack.sh
+```
+---
+
+## Fałszywe endpointy
+W katalogu `fake_endpoints` znajdują się pliki symulujące rzeczywiste punkty końcowe:
+- `config.php` – Pozoruje ekran ustawień administratora.
+- `backup.php` – Symuluje tworzenie kopii zapasowych.
+- `shell.php` – Interaktywny terminal.
+- `error_simulation.php` – Wymusza błędy typu HTTP 500 i 503.
+
+---
+
+## Pulpit analityczny (dashboard)
+Po uruchomieniu projektu odwiedź `http://localhost/dashboard.php`, aby zobaczyć pulpit analityczny. Dashboard oferuje:
+- Podgląd prób logowania i podejrzanych działań.
+- Wizualizacje danych o atakach.
+- Szczegóły aktywności na fałszywych punktach końcowych.
+
+---
+
+## Zarządzanie sesjami
+Skrypt `session_cleanup.php` jest automatycznie uruchamiany przez cron i odpowiada za zamykanie nieaktywnych sesji w bazie danych.
+
+---
+
+## Uruchamianie ręczne
+### 1. Uruchamianie Apache
+```bash
+sudo systemctl restart apache2
 ```
 
-Make sure that **`index.php`** is accessible via `http://localhost/index.php`.
-
-### 4. Simulate Login Attempts with Hydra:
-Run the Hydra attack script to simulate brute-force login attempts on the PHP login page.
-
-```bash
-./hydra_attack.sh
-```
-
-This will simulate attacks against `index.php` and log the attempts in `login_attempts.txt`.
-
-### 5. Run the Flask App:
-Once Hydra logs login attempts, run the Flask app to visualize the attacks:
-
+### 2. Aktywacja wirtualnego środowiska i uruchomienie Flask
 ```bash
 source venv/bin/activate
-flask run
+flask run --host=0.0.0.0 --port=5002
 ```
 
-Visit `http://127.0.0.1:5000` to see the dashboard visualizing the login attempts.
+---
 
-## File Structure
-```
-honeypot-dashboard/
-│
-├── app.py               # Main Flask app for the dashboard
-├── index.php            # PHP script to capture login attempts
-├── hydra_attack.sh      # Script to run Hydra and simulate login attacks
-├── requirements.txt     # Python dependencies
-├── setup.sh             # Setup script for Linux/macOS
-├── setup.bat            # Setup script for Windows
-├── login_attempts.txt    # Log file to store login attempts
-├── templates/           # Flask templates (for HTML files)
-│   └── dashboard.html   # Dashboard template
-└── README.md            # Project documentation
-```
-
-## Manual Setup (Windows)
-
-1. **Create and activate a virtual environment**:
-    ```bash
-    python -m venv venv
-    venv\Scripts\activate
-    ```
-
-2. **Install dependencies**:
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-3. **Run the Flask app**:
-    ```bash
-    set FLASK_APP=app.py
-    set FLASK_ENV=development
-    flask run
-    ```
-
-4. **Visit the dashboard**:
-    Open `http://127.0.0.1:5000` in your browser to view the dashboard.
-
+## Autorzy
+Ten projekt został opracowany w celach edukacyjnych i badawczych. Prosimy o nieużywanie go do działań niezgodnych z prawem.
