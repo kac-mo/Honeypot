@@ -23,6 +23,7 @@ sudo cp public/config.php /var/www/html/config.php
 sudo cp public/real_dashboard.php /var/www/html/real_dashboard.php
 sudo cp public/fake_dashboard.php /var/www/html/fake_dashboard.php
 sudo cp public/style.css /var/www/html/style.css
+sudo cp public/dashboard.php /var/www/html/dashboard.php
 
 # Copy fake endpoint files to Apache web directory
 sudo mkdir -p /var/www/html/fake_endpoints
